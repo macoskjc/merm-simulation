@@ -1,8 +1,102 @@
 # Simulation of Motor-Enhanced Random Motion (MERM)
 
-Source code for the simulations in the Perspective *Directed, Brownian, and Motor-Enhanced Random Motion: Three Facets of Intracellular Transport* (Kim, Ysaguirre, Hoffman, Lyles & Macosko, PNAS).
+Source code for the simulations in the Perspective *Directed, Brownian, and Motor-Enhanced Random Motion: Three Facets of Intracellular Transport* (Kim, Ysaguirre, Hoffman, Lyles & Macosko, *PNAS* 123:e2527001123, 2026; [doi:10.1073/pnas.2527001123](https://doi.org/10.1073/pnas.2527001123)).
 
-Motor-enhanced random motion is a form of intracellular transport in which (1) particles interact with a mesh of cytoskeletal and other intracellular elements, (2) they move by hydrodynamic coupling with the mesh, by hopping from trap to trap, or by random movement of the traps themselves, and (3) the movement depends on cytoskeletal motors and cellular energy. `simulation.py` is a simple model of particles (here, VSV ribonucleoprotein particles, RNPs) that alternate between motor-enhanced random motion (trap hopping and moving traps) and directed motion (radial runs toward or away from the nucleus, as if along microtubules), in a 2D cell 15 µm in radius with a 5 µm nucleus. See `sim-paper.pdf` for the full description and results.
+Motor-enhanced random motion is a form of intracellular transport in which (1) particles interact with a mesh of cytoskeletal and other intracellular elements, (2) they move by hydrodynamic coupling with the mesh, by hopping from trap to trap, or by random movement of the traps themselves, and (3) the movement depends on cytoskeletal motors and cellular energy. `simulation.py` is a simple model of particles (here, VSV ribonucleoprotein particles, RNPs) that alternate between motor-enhanced random motion (trap hopping and moving traps) and directed motion (radial runs toward or away from the nucleus, as if along microtubules), in a 2D cell 15 µm in radius with a 5 µm nucleus. See `sim-paper.pdf` for the full description and results. An overview of the environments in which motor-enhanced random motion has been studied is in [Where motor-enhanced random motion has been studied](#where-motor-enhanced-random-motion-has-been-studied).
+
+## Where motor-enhanced random motion has been studied
+
+The Perspective points here for an overview of the environments in which motor-enhanced random motion (MERM) has been studied. Below are the experimental systems it discusses, plus related work from our lab, grouped from living cells to cell-free systems. The papers use many names for the phenomenon, including active diffusion, enhanced Brownian motion, athermal or superthermal motion, jiggle, diffusive-like nonthermal motion, motor-driven hum, cytoplasmic stirring and active fluctuating motion. Each entry summarizes that paper's own findings. This is a starting point, not a complete survey: suggestions are welcome as an issue or pull request.
+
+### Bacteria, yeast and archaea
+
+| System | What moves | Main finding | Reference |
+|---|---|---|---|
+| Live bacteria and yeast | Chromosomal loci | **Finding:** inhibiting ATP synthesis lowers the loci's apparent diffusion coefficient, and their motion rises more steeply with temperature than in ATP-depleted cells. This is ATP-dependent, nonthermal agitation.<br>**Open question:** whether it involves dynamic traps, as MERM does. | Weber, Spakowitz & Theriot (2012) *PNAS* 109:7338. [doi:10.1073/pnas.1119505109](https://doi.org/10.1073/pnas.1119505109). Commentary: MacKintosh (2012) *PNAS* 109:7138. [doi:10.1073/pnas.1204794109](https://doi.org/10.1073/pnas.1204794109) |
+| Archaea | — | We know of no studies yet. Prokaryotes and archaea have analogs of cytoskeletal proteins, so MERM may operate in all three domains of life. | Pollard & Goldman (2018) *Cold Spring Harb Perspect Biol* 10:a030288. [doi:10.1101/cshperspect.a030288](https://doi.org/10.1101/cshperspect.a030288) |
+
+### Fungi
+
+| System | What moves | Main finding | Reference |
+|---|---|---|---|
+| The fungus *Ustilago maydis*; also mammalian COS-7 cells | Peroxisomes and lipid droplets | **In the fungus:**<br>• About 95% of these organelles move diffusively.<br>• The motion needs ATP and the bidirectional motility of early endosomes along microtubules.<br>• Together with directed transport, it spreads the organelles evenly.<br>**In COS-7 cells:** microtubules and F-actin counteract each other to distribute peroxisomes. | Lin et al. (2016) *Nat Commun* 7:11814. [doi:10.1038/ncomms11814](https://doi.org/10.1038/ncomms11814) |
+
+### Mammalian cells: probe particles and organelles
+
+| System | What moves | Main finding | Reference |
+|---|---|---|---|
+| Living fibroblasts | Engulfed microspheres, 1–3 µm | **Finding:** near the nucleus, the mean-squared displacement grows as *t*<sup>3/2</sup> at short times, then becomes ordinary or subdiffusive. The authors attribute this to microtubule-associated motors, not thermal motion.<br>**Size matters:** 1 µm beads rattle inside a cage, while 2–3 µm beads must push filaments aside to move. | Caspi, Granek & Elbaum (2000) *Phys Rev Lett* 85:5655. [doi:10.1103/physrevlett.85.5655](https://doi.org/10.1103/physrevlett.85.5655). (2002) *Phys Rev E* 66:011916. [doi:10.1103/physreve.66.011916](https://doi.org/10.1103/physreve.66.011916) |
+| Living cells | Pairs of tracer particles (two-point microrheology) | Correlated fluctuations show a cytoskeleton driven by a spatially random stress field. This suggests that motors act on the surrounding network rather than pulling a particle along one fiber. | Lau et al. (2003) *Phys Rev Lett* 91:198101. [doi:10.1103/physrevlett.91.198101](https://doi.org/10.1103/physrevlett.91.198101) |
+| Human muscle cells | Microbeads bound to the cytoskeleton | **Finding:** spontaneous motion is subdiffusive at short times and superdiffusive at longer times.<br>**ATP:** the intermittent rearrangements behind it depend on ATP hydrolysis. | Bursac et al. (2005) *Nat Mater* 4:557. [doi:10.1038/nmat1404](https://doi.org/10.1038/nmat1404) |
+| COS-7 cells | Single-walled carbon nanotubes bound to kinesin-1 | **Short times:** motion at high frequencies is thermal.<br>**Beyond about 100 ms:** myosin-driven random "stirring", distinct from both thermal diffusion and directed transport, enhances nonspecific transport. | Fakhri et al. (2014) *Science* 344:1031. [doi:10.1126/science.1250170](https://doi.org/10.1126/science.1250170) |
+| Benign and malignant cultured cells | Microinjected 100–500 nm particles (force spectrum microscopy) | **Finding:** random forces, dependent on myosin II and actin, enhance the motion of both small and large components.<br>**Malignant cells:** the forces are three times larger.<br>**Vimentin:** anchors organelles against these forces. | Guo et al. (2014) *Cell* 158:822. [doi:10.1016/j.cell.2014.06.051](https://doi.org/10.1016/j.cell.2014.06.051). Commentary: Stam & Gardel (2014) *Dev Cell* 30:365. [doi:10.1016/j.devcel.2014.08.013](https://doi.org/10.1016/j.devcel.2014.08.013) |
+| COS-7 cells | Quantum dots, either free or targeted to kinesins by nanobodies | **Free quantum dots:** form two populations whose diffusion constants differ 100-fold. The slower population is held in a tighter mesh near the cell edge.<br>**Microtubules:** the subset used by kinesin-1 undulates strongly, and F-actin suppresses microtubule remodeling.<br>**In the Perspective:** Fig. 4 adapts this paper's map of the particle sizes and timescales at which motor-driven motion dominates thermal motion. | Katrukha et al. (2017) *Nat Commun* 8:14772. [doi:10.1038/ncomms14772](https://doi.org/10.1038/ncomms14772) |
+| Living cells | Mitochondria | A method to detect localized mechanical impulses on single mitochondria amid thermal jitter. It links these forces to the cytoskeletal networks. | Fernández Casafuz et al. (2024) *Sci Rep* 14:23914. [doi:10.1038/s41598-024-74734-5](https://doi.org/10.1038/s41598-024-74734-5) |
+| Normal breast cells and metastatic MDA-MB-231 cells (our lab) | Peroxisomes | Active cytoskeletal motion (the "hum") had to be suppressed before peroxisome motion could be used to measure viscoelasticity. This was done with blebbistatin, which inhibits myosin II, or by depleting ATP. | Smelser et al. (2015) *Biomech Model Mechanobiol* 14:1335. [doi:10.1007/s10237-015-0677-x](https://doi.org/10.1007/s10237-015-0677-x). Smelser et al. (2014) *Biophys J* 106:785a (abstract) |
+| Live cells (our lab) | Peroxisomes | Our track analysis, vbTRACK, splits some tracks into a fast directed state and an approximately Brownian state, and others into several diffusive states with distinct diffusion constants. | Martin, Smelser & Holzwarth (2016) *Eur Biophys J* 45:269. [doi:10.1007/s00249-015-1091-0](https://doi.org/10.1007/s00249-015-1091-0) |
+
+### Mammalian cells: virus particles (our lab, with Douglas Lyles)
+
+| System | What moves | Main finding | Reference |
+|---|---|---|---|
+| Cells infected with vesicular stomatitis virus (VSV) | Viral nucleocapsids | Nucleocapsids spread from near the nucleus toward the cell edges, and this depends on both microtubules and actin filaments. | Yacovone et al. (2016) *J Virol* 90:6159. [doi:10.1128/jvi.00488-16](https://doi.org/10.1128/jvi.00488-16) |
+| A549 cells, imaged at 100 frames/s | VSV ribonucleoprotein particles (RNPs; hydrodynamic radius 86 nm) | **Trapped (97% of particles):** they stay in traps (σ ≈ 0.06 µm) for about 1 s, then hop to traps about 0.17 µm away.<br>**Directed (3%):** these show directed runs at about 1 µm/s.<br>**Overall:** hopping dominates transport. This is the analysis shown in Fig. 3 of the Perspective. | Holzwarth et al. (2020) *Sci Rep* 10:10643. [doi:10.1038/s41598-020-66942-6](https://doi.org/10.1038/s41598-020-66942-6) |
+| A549 cells | VSV RNPs | **Actin:** disrupting actin filaments enlarges the traps and increases mobility.<br>**Myosin II:** inhibiting nonmuscle myosin II shrinks the traps and decreases mobility.<br>**Dynamics:** trap size fluctuates at 1–10 Hz, depending on myosin II. | Moran et al. (2022) *J Virol* 96:e0093422. [doi:10.1128/jvi.00934-22](https://doi.org/10.1128/jvi.00934-22) |
+| VSV-infected cells | VSV RNPs | Analyzes the motion within each trapped state, and the particles' directionality within and between states. | Smith et al. (2024) *Biophys J* 123:2869. [doi:10.1016/j.bpj.2024.04.025](https://doi.org/10.1016/j.bpj.2024.04.025) |
+| VSV-infected cells | VSV inclusion bodies (radius ≈ 1 µm) and cellular early endosomes (≈ 300 nm) | **How they move:** from one trapped state to another, but because the traps themselves move, not by hopping.<br>**Inclusion bodies:** latrunculin A, which depolymerizes actin, enlarges their traps.<br>**Early endosomes:** their traps are unaffected by latrunculin A or nocodazole, which points to intermediate filaments. About 22% of endosome states are directed motion. | Moran et al. (2024) *PLoS One* 19:e0290672. [doi:10.1371/journal.pone.0290672](https://doi.org/10.1371/journal.pone.0290672) |
+
+### Germ cells
+
+| System | What moves | Main finding | Reference |
+|---|---|---|---|
+| Growing mammalian oocytes; also insect oocytes | Nuclear condensates (nuclear speckles, Cajal bodies, nucleoli) | **Finding:** cytoplasmic forces generated by motors reach into the nucleus and speed up collisions and coalescence of the condensates.<br>**When the forces are disrupted:** this reorganization slows, and the meiotic divisions that fertility depends on are hindered. | Al Jord et al. (2022) *Nat Commun* 13:5070. [doi:10.1038/s41467-022-32675-5](https://doi.org/10.1038/s41467-022-32675-5) |
+
+### Cell extracts
+
+| System | What moves | Main finding | Reference |
+|---|---|---|---|
+| *Xenopus laevis* egg extracts | Proteins and other molecules of different sizes (fluorescence correlation spectroscopy) | **Finding:** as the extract organizes itself into cell-like units, protein diffusion speeds up about twofold.<br>**Implication:** the arrangement of the cytoplasm, not only motors, sets how fast molecules move. | Huang, Cheng & Ferrell (2022) *Nat Commun* 13:5599. [doi:10.1038/s41467-022-33339-0](https://doi.org/10.1038/s41467-022-33339-0) |
+
+### Reconstituted cytoskeletal networks
+
+| System | What moves | Main finding | Reference |
+|---|---|---|---|
+| Actin filaments, myosin II and crosslinkers | Embedded probe particles (active and passive microrheology) | **Stiffening:** motor stresses stiffen the network nearly 100-fold, in an ATP-dependent way.<br>**Frequencies:** active and passive measurements differ at the same 1–10 Hz frequencies at which VSV RNP traps fluctuate. | Mizuno et al. (2007) *Science* 315:370. [doi:10.1126/science.1134404](https://doi.org/10.1126/science.1134404) |
+| Actin–microtubule composites with myosin | 1 µm beads | **Finding:** subdiffusion at short times turns into superdiffusion at crossover times that can be tuned.<br>**Displacements:** show caged diffusion and hopping, plus directed advection.<br>**More actomyosin:** widens the superdiffusive range but slows transport overall. | Sheung et al. (2022) *Front Phys* 10:1055441. [doi:10.3389/fphy.2022.1055441](https://doi.org/10.3389/fphy.2022.1055441). Review of such systems: Gnesotto et al. (2018) *Rep Prog Phys* 81:066601. [doi:10.1088/1361-6633/aab3ed](https://doi.org/10.1088/1361-6633/aab3ed) |
+
+### Physical analogs
+
+| System | What moves | Main finding | Reference |
+|---|---|---|---|
+| A freely suspended soap film with swimming bacteria (*E. coli*) | Beads, 4.5 and 10 µm | **Finding:** motion is superdiffusive at short times and diffusive at long times. It is driven by the bacteria's collective motion, not by thermal motion.<br>**Comparison:** the mean-squared displacements resemble those of intracellular particles undergoing MERM. | Wu & Libchaber (2000) *Phys Rev Lett* 84:3017. [doi:10.1103/physrevlett.84.3017](https://doi.org/10.1103/physrevlett.84.3017) |
+
+### Simulation (this repository)
+
+`simulation.py` models particles like VSV RNPs in a 2D cell (see [Reproducing the paper's result](#reproducing-the-papers-result)). In it, directed motion contributes 16.4% of the distance traveled and MERM 83.6%.
+
+### Related, but not MERM
+
+- **Enhanced diffusion of enzymes**, driven by the enzyme's own catalysis rather than by the cytoskeleton:
+  - Riedel et al. (2015) *Nature* 517:227. [doi:10.1038/nature14043](https://doi.org/10.1038/nature14043)
+  - Zhang & Hess (2019), a review: *ACS Cent Sci* 5:939. [doi:10.1021/acscentsci.9b00228](https://doi.org/10.1021/acscentsci.9b00228)
+  - For more, see refs. 40–46 of the Perspective.
+- **Synthetic self-propelled nanomotors:** Wang et al. (2024) *Nat Commun* 15:4878. [doi:10.1038/s41467-024-49217-w](https://doi.org/10.1038/s41467-024-49217-w)
+
+### Reviews, theory, and track-analysis methods
+
+- **Reviews and commentary:**
+  - Brangwynne et al. (2008) *J Cell Biol* 183:583. [doi:10.1083/jcb.200806149](https://doi.org/10.1083/jcb.200806149)
+  - Brangwynne et al. (2009) *Trends Cell Biol* 19:423. [doi:10.1016/j.tcb.2009.04.004](https://doi.org/10.1016/j.tcb.2009.04.004)
+  - Ross (2016) *Biophys J* 111:909, "The dark matter of biology". [doi:10.1016/j.bpj.2016.07.037](https://doi.org/10.1016/j.bpj.2016.07.037)
+- **Theory:**
+  - Wolgemuth & Sun (2020) *Mol Biol Cell* 31:2283. [doi:10.1091/mbc.e19-11-0629](https://doi.org/10.1091/mbc.e19-11-0629)
+  - Ariga (2024) *Biophys Rev* 16:605. [doi:10.1007/s12551-024-01238-x](https://doi.org/10.1007/s12551-024-01238-x)
+  - Chakrabarti et al. (2024) *PNAS* 121:e2405114121, on cortex-driven cytoplasmic stirring in fruit fly oocytes. [doi:10.1073/pnas.2405114121](https://doi.org/10.1073/pnas.2405114121)
+- **Methods for analyzing particle tracks:**
+  - Muñoz-Gil et al. (2021) *Nat Commun* 12:6253. [doi:10.1038/s41467-021-26320-w](https://doi.org/10.1038/s41467-021-26320-w)
+  - Muñoz-Gil et al. (2025) *Nat Commun* 16:6749. [doi:10.1038/s41467-025-61949-x](https://doi.org/10.1038/s41467-025-61949-x)
+  - Kæstel-Hansen et al. (2025) *Nat Methods* 22:1091. [doi:10.1038/s41592-025-02665-8](https://doi.org/10.1038/s41592-025-02665-8)
+  - vbTRACK, our lab's Bayesian track analysis: [sourceforge.net/projects/vbtrack](https://sourceforge.net/projects/vbtrack/)
 
 ## Quick start
 
